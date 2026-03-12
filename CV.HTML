@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Max Letian | Developer & CEO</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+color:white;
+background:#0f172a;
+overflow-x:hidden;
+}
+
+/* PARTICLE BACKGROUND */
+
+#particles-js{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+top:0;
+left:0;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+padding:60px 20px;
+}
+
+header h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+header p{
+font-size:18px;
+color:#cbd5f5;
+}
+
+/* PROFILE */
+
+.profile{
+text-align:center;
+margin-top:20px;
+}
+
+.profile img{
+width:160px;
+height:160px;
+border-radius:50%;
+border:4px solid #22c1ff;
+object-fit:cover;
+}
+
+/* SECTIONS */
+
+section{
+max-width:900px;
+margin:40px auto;
+padding:30px;
+background:rgba(0,0,0,0.5);
+border-radius:10px;
+}
+
+h2{
+margin-bottom:15px;
+border-bottom:2px solid #22c1ff;
+padding-bottom:6px;
+}
+
+p{
+line-height:1.6;
+}
+
+/* LINKS */
+
+a{
+color:#22c1ff;
+text-decoration:none;
+}
+
+a:hover{
+text-decoration:underline;
+}
+
+/* PROJECT CARDS */
+
+.project{
+margin-bottom:18px;
+}
+
+/* GITHUB PROJECTS */
+
+.repo{
+background:#111827;
+padding:15px;
+border-radius:6px;
+margin-top:10px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:30px;
+margin-top:50px;
+color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<header>
+
+<div class="profile">
+<!-- Replace this with your downloaded image -->
+<img src="images/ceo.jpg" alt="CEO Photo">
+</div>
+
+<h1>Max Letian</h1>
+
+<p>
+Software Developer • Mobile App Engineer • CEO & Tech Entrepreneur
+</p>
+
+</header>
+
+
+<section>
+
+<h2>About Me</h2>
+
+<p>
+I am a software developer and technology entrepreneur focused on building
+innovative digital platforms. I specialize in mobile applications,
+web systems, and scalable software solutions that solve real-world problems.
+</p>
+
+</section>
+
+
+<section>
+
+<h2>Leadership</h2>
+
+<div class="project">
+
+<h3>CEO — Letrax Digital Hub</h3>
+
+<p>
+Founder and CEO of Letrax Digital Hub, a platform focused on digital
+innovation, software development, and technology-driven solutions.
+</p>
+
+<p>
+Visit:
+<a href="https://letrax-digital-core.lovable.app" target="_blank">
+letrax-digital-core.lovable.app
+</a>
+</p>
+
+</div>
+
+
+<div class="project">
+
+<h3>CEO — Rent Master Pro</h3>
+
+<p>
+Creator of Rent Master Pro, a rental property management system
+designed to help landlords manage tenants, payments, and property records.
+</p>
+
+<p>
+Visit:
+<a href="https://letrax-property-managment.onrender.com" target="_blank">
+letrax-property-managment.onrender.com
+</a>
+</p>
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2>Skills</h2>
+
+<p>
+HTML • CSS • JavaScript • Python • Flask • Flutter • MySQL • SQLite
+Networking • System Administration
+</p>
+
+</section>
+
+
+<section>
+
+<h2>GitHub Projects</h2>
+
+<div id="repos"></div>
+
+</section>
+
+
+<footer>
+
+<p>© 2026 Max Letian</p>
+
+</footer>
+
+
+<!-- PARTICLE BACKGROUND -->
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<script>
+
+particlesJS("particles-js", {
+
+particles:{
+number:{value:80},
+size:{value:3},
+move:{speed:1},
+line_linked:{enable:true},
+},
+
+});
+
+</script>
+
+
+<!-- GITHUB PROJECT AUTO LOAD -->
+
+<script>
+
+const username = "YOUR_GITHUB_USERNAME";
+
+fetch(`https://api.github.com/users/${username}/repos`)
+.then(res => res.json())
+.then(data => {
+
+const container = document.getElementById("repos");
+
+data.slice(0,6).forEach(repo => {
+
+const div = document.createElement("div");
+
+div.className = "repo";
+
+div.innerHTML = `
+<h4>${repo.name}</h4>
+<p>${repo.description || "No description provided"}</p>
+<a href="${repo.html_url}" target="_blank">View Repository</a>
+`;
+
+container.appendChild(div);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
